@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ComicVerse – Comic Reader</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #18181b, #000);
+      color: white;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    h1 { margin-bottom: 24px; }
+    input {
+      width: 100%;
+      max-width: 400px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 24px;
+      font-size: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #27272a;
+      border-radius: 14px;
+      padding: 16px;
+      transition: transform 0.2s ease;
+    }
+    .card:hover { transform: scale(1.03); }
+    .card h2 { margin: 0 0 6px 0; font-size: 20px; }
+    .card p { margin: 6px 0; font-size: 14px; color: #d4d4d8; }
+    button {
+      margin-top: 12px; width: 100%; padding: 10px;
+      border-radius: 8px; border: none; cursor: pointer;
+      background: #3b82f6; color: white; font-size: 15px;
+    }
+    button.secondary { background: #52525b; }
+    button.ghost {
+      background: transparent; width: auto; padding: 0;
+      margin-bottom: 10px; color: #93c5fd;
+    }
+    .reader {
+      background: #27272a; padding: 24px;
+      border-radius: 16px; text-align: center;
+    }
+    .hidden { display: none; }
+    .nav-buttons {
+      display: flex; justify-content: center; gap: 16px; margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📚 ComicVerse</h1>
+  <div id="libraryView">
+    <input id="searchInput" type="text" placeholder="Search comics…" />
+    <div id="comicGrid" class="grid"></div>
+  </div>
+  <div id="readerView" class="hidden">
+    <button class="ghost" onclick="goBack()">← Back to Library</button>
+    <h2 id="readerTitle"></h2>
+    <p id="readerAuthor"></p>
+    <div class="reader">
+      <p>Comic pages would render here.</p>
+      <div class="nav-buttons">
+        <button class="secondary">Previous</button>
+        <button>Next</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const comics = [
+      { id: 1, title: "Star Knight", author: "A. Vega", description: "Sci‑fi space adventure" },
+      { id: 2, title: "Midnight Metro", author: "L. Chen", description: "Urban mystery comic" },
+      { id: 3, title: "Mythfall", author: "R. Okoye", description: "Modern fantasy saga" }
+    ];
+    const comicGrid = document.getElementById("comicGrid");
+    const searchInput = document.getElementById("searchInput");
+    const libraryView = document.getElementById("libraryView");
+    const readerView = document.getElementById("readerView");
+    const readerTitle = document.getElementById("readerTitle");
+    const readerAuthor = document.getElementById("readerAuthor");
+    function renderComics(list) {
+      comicGrid.innerHTML = "";
+      list.forEach(comic => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<h2>${comic.title}</h2><p><em>by ${comic.author}</em></p><p>${comic.description}</p><button onclick="readComic(${comic.id})">Read</button>`;
+        comicGrid.appendChild(card);
+      });
+    }
+    function readComic(id) {
+      const comic = comics.find(c => c.id === id);
+      readerTitle.textContent = comic.title;
+      readerAuthor.textContent = comic.author;
+      libraryView.classList.add("hidden");
+      readerView.classList.remove("hidden");
+    }
+    function goBack() {
+      readerView.classList.add("hidden");
+      libraryView.classList.remove("hidden");
+    }
+    searchInput.addEventListener("input", () => {
+      const term = searchInput.value.toLowerCase();
+      renderComics(comics.filter(c => c.title.toLowerCase().includes(term)));
+    });
+    renderComics(comics);
+  </script>
+</body>
+</html>
